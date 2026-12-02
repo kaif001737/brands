@@ -1,0 +1,56 @@
+# =====================================================================
+# TAARAA OS Standalone Board Control Hub - Outsource Connection Strings
+# =====================================================================
+# Copy the entire `board/` folder to another device, keep this file in
+# the `board/` folder alongside `app.py`, and edit MAIN_APP_URL if your
+# Main TAARAA OS HQ server runs on a different IP address or domain.
+# Lines starting with '#' are comments. System environment variables or
+# `.env` values take precedence over defaults listed here.
+
+# ---------------------------------------------------------------------
+# 1. Neon PostgreSQL Database (Shared between Main Site & Board Site)
+# ---------------------------------------------------------------------
+DATABASE_URL=postgresql://neondb_owner:npg_8slSDude1Ekc@ep-bold-dawn-bdjim1jr-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+DB_NAME=neondb
+
+# ---------------------------------------------------------------------
+# 2. Cloudflare R2 Object Storage (Shared Media & Proof Image Bucket)
+# ---------------------------------------------------------------------
+R2_ENDPOINT=https://ab0b3ea4b77519bba8b594e5840e7f0d.r2.cloudflarestorage.com
+R2_BUCKET=rzmt
+R2_PUBLIC_URL=https://pub-233db700d13247c39c8a619da3fd20c4.r2.dev
+R2_ACCESS_KEY_ID=d461a3845baa27a7cc375cfd0461f0d3
+R2_SECRET_ACCESS_KEY=e4ef03c59b5b98e063e5465dfa457836d3c3695ebd74328c5ae7926219b092f5
+
+# ---------------------------------------------------------------------
+# 3. OpenAI Image Generation & Vision API
+# ---------------------------------------------------------------------
+OPENAI_API_KEY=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
+
+# ---------------------------------------------------------------------
+# 4. Cloudinary Media Storage (Optional Fallback)
+# ---------------------------------------------------------------------
+CLOUDINARY_URL=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+# ---------------------------------------------------------------------
+# 5. Standalone Board Server & Cross-Site Connection
+# ---------------------------------------------------------------------
+PORT=5001
+BOARD_ID=ST-BOARD-CH01
+MAIN_APP_URL=http://localhost:8080
+
+# ---------------------------------------------------------------------
+# 6. Quick Setup Instructions on Another Device
+# ---------------------------------------------------------------------
+# 1. Copy the entire `board/` directory to the target device.
+# 2. If the Main TAARAA OS HQ server runs on another machine, set
+#    MAIN_APP_URL above to its URL (for example: http://192.168.1.50:8080).
+# 3. Create/activate a Python virtual environment and install packages:
+#       pip install -r requirements.txt
+# 4. Start the Standalone Board Control Hub server:
+#       python app.py
+# 5. Open http://<board-device-ip>:5001 in a browser (sign in: board / board123).
+#    Both sites stay live-synced through Neon PostgreSQL & Cloudflare R2.

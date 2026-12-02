@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="desktop-stakeholder-app board-app-theme">
+  <header class="desktop-app-header board-header-bar">
+    <div class="header-inner-container">
+      <div class="header-left-col">
+        <a href="/" class="header-brand-wrap">
+          <span class="brand-logo-text">TAARAA OS</span>
+          <sup class="brand-tm">™</sup>
+        </a>
+        <a href="{{ main_app_url }}/home" target="_blank" rel="noopener" class="agency-back-link" title="Open Main TAARAA OS HQ Site">
+          <i data-lucide="external-link" style="width:14px;height:14px"></i>
+          <span>Main Site</span>
+        </a>
+      </div>
+      <div class="board-header-center-pill">
+        <i data-lucide="radio" style="width:14px;height:14px"></i>
+        <strong>Board Control Hub</strong>
+        <span class="board-id-badge">{{ board_id }}</span>
+        <span id="board-sync-pill" class="board-status-dot-pill" style="margin-left:6px">● Cloud Sync</span>
+      </div>
+      <div class="header-right-col">
+        <button type="button" class="btn-outline-back" id="board-sync-now-btn" title="Sync now with Neon Cloud DB" style="padding:6px 11px;font-size:12px">
+          <i data-lucide="refresh-cw" style="width:13px;height:13px"></i>
+          <span>Sync Now</span>
+        </button>
+        <div class="board-user-pill">
+          <i data-lucide="user-round" style="width:14px;height:14px"></i>
+          <span>User: <strong>board</strong></span>
+        </div>
+        <button type="button" class="btn-board-signout" id="board-signout-btn" title="Sign Out">
+          <i data-lucide="log-out" style="width:14px;height:14px"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="desktop-main-canvas">
+    <div
+      class="desktop-content-wrapper board-content-canvas"
+      id="board-mount"
+      data-main-app-url="{{ main_app_url }}"
+      data-board-id="{{ board_id }}"
+    ></div>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/photorealistic-generator.js"></script>
+<script src="/static/js/board.js"></script>
+{% endblock %}

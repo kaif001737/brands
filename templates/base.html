@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page_title or 'TAARAA OS • Board Control Hub' }}</title>
+  <meta name="description" content="Standalone Board Control System — Plan. Execute. Verify. Settle." />
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  {% block body %}{% endblock %}
+  <div id="taaraa-modal-root"></div>
+  <script src="/static/js/icons.js"></script>
+  <script src="/static/js/store.js"></script>
+  <script src="/static/js/ui.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

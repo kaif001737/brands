@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="auth-screen" style="background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 55%,#ecfdf5 100%)">
+  <div class="auth-content">
+    <div class="auth-header">
+      <a href="/" class="auth-logo">
+        <span class="brand">TAARAA<span class="brand-os"> OS</span><sup>™</sup></span>
+      </a>
+      <a href="{{ main_app_url }}/home" target="_blank" rel="noopener" class="btn-outline-back" style="text-decoration:none">
+        Open Main Site →
+      </a>
+    </div>
+    <p class="auth-tagline">Standalone Board Control Hub ({{ board_id }})</p>
+    <div class="auth-card" id="board-signin-mount"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function (global) {
+  const S = () => global.TaaraaStore;
+  const esc = (v) => S().escapeHtml(v);
+  document.addEventListener('DOMContentLoaded', () => {
+    const mount = document.getElementById('board-signin-mount');
+    if (!mount) return;
+    let showPass = false;
+    let err = '';
+    let user = 'board';
+    let pass = 'board123';
+
+    const draw = () => {
+      mount.innerHTML = `
+        <div>
+          <div style="margin-bottom:6px">
+            <span style="font-size:10px;font-weight:800;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:3px 8px;border-radius:4px;letter-spacing:0.5px">STANDALONE BOARD NODE</span>
+          </div>
+          <h1 style="font-size:20px;margin-bottom:4px">Sign in to Board Control Hub</h1>
+          <p style="font-size:12.5px;color:#64748b;margin-bottom:14px">Manage Stakeholders sequential workflow and IBox Section live across devices.</p>
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#166534">
+            <div style="font-weight:800;display:flex;align-items:center;gap:5px;margin-bottom:4px">${global.icon('sparkles', 14)} Required Credentials:</div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap">
+              <span>User name: <strong style="font-family:monospace;color:#047857">board</strong></span>
+              <span>Password: <strong style="font-family:monospace;color:#047857">board123</strong></span>
+            </div>
+          </div>
+          ${err ? `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px">${esc(err)}</div>` : ''}
+          <form data-standalone-board-form>
+            <label class="field"><span>User Name</span><input type="text" required placeholder="board" value="${esc(user)}" data-bs-user /></label>
+            <label class="field">
+              <span>Password</span>
+              <div class="password-box">
+                <input type="${showPass ? 'text' : 'password'}" required placeholder="board123" value="${esc(pass)}" data-bs-pass />
+                <button type="button" class="btn-ghost icon-button" data-bs-toggle-pass>${global.icon(showPass ? 'eye-off' : 'eye', 17)}</button>
+              </div>
+            </label>
+            <button class="btn-primary w-full mt-4" type="submit" style="background:#003ba8;font-weight:800">${global.icon('radio', 15)} <span>Sign In to Board Hub</span> ${global.icon('arrow-right', 15)}</button>
+          </form>
+          <div style="margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0;text-align:center">
+            <button type="button" data-bs-autofill style="background:none;border:0;color:#003ba8;font-size:11.5px;font-weight:600;cursor:pointer">⚡ Click to auto-fill credentials (board / board123)</button>
+          </div>
+        </div>
+      `;
+      global.refreshIcons(mount);
+      mount.querySelector('[data-bs-toggle-pass]')?.addEventListener('click', () => {
+        showPass = !showPass;
+        draw();
+      });
+      mount.querySelector('[data-bs-autofill]')?.addEventListener('click', () => {
+        user = 'board';
+        pass = 'board123';
+        err = '';
+        draw();
+      });
+      mount.querySelector('[data-standalone-board-form]')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = mount.querySelector('[data-bs-user]').value.trim().toLowerCase();
+        const p = mount.querySelector('[data-bs-pass]').value;
+        if (u === 'board' && p === 'board123') {
+          S().safeSetStorage('taaraa-board-auth', { signedIn: true, user: 'board' });
+          S().saveAppStateKV('boardAuth', { signedIn: true, user: 'board' });
+          S().recordWorkflowEventInDb({ eventType: 'USER_SIGNED_IN', role: 'board' });
+          window.location.href = '/';
+        } else {
+          err = 'Invalid credentials. Please use username: board and password: board123';
+          draw();
+        }
+      });
+    };
+    draw();
+  });
+})(window);
+</script>
+{% endblock %}
